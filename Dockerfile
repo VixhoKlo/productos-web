@@ -3,13 +3,11 @@ FROM node:24-alpine
 WORKDIR /app
 ENV NODE_ENV=production
 
-# Instalar solo dependencias de producción (aprovecha la caché de capas)
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
 
 COPY src ./src
 
-# No correr como root
 USER node
 
 EXPOSE 8080

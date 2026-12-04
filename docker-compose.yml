@@ -1,10 +1,3 @@
-# Despliegue de productos-web.
-# El ambiente (dev / prod) se elige con el archivo de variables:
-#   docker compose -p productos-web-dev  --env-file .env.dev  up -d --build
-#   docker compose -p productos-web-prod --env-file .env.prod up -d --build
-# La web llega a la API a través del puerto publicado en la máquina host
-# (host.docker.internal), así cada repositorio se despliega por separado
-# y la web de dev habla con la API de dev, y la de prod con la de prod.
 services:
   web:
     build: .
